@@ -1,42 +1,245 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Personal | Sammith Belur</title>
-    <meta
-      name="description"
-      content="Personal page for Sammith Belur"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <div class="page">
-      <header class="site-header">
-        <div class="brand" aria-hidden="true"></div>
-        <nav class="nav" aria-label="Main navigation">
-          <a href="index.html">Home</a>
-          <a href="resources.html">Materials</a>
-          <a href="blog.html">Blog</a>
-          <a href="personal.html" aria-current="page">Personal</a>
-          <a href="assets/Sammith_Belur_CV.pdf" target="_blank" rel="noreferrer">CV</a>
-          <a href="index.html#contact">Contact</a>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Fun Stuff | Sammith Belur</title>
+  <meta name="description" content="Personal page for Sammith Belur" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>:root{color-scheme:light;--ink:#12131a;--muted:#4b4f5c;--accent:#0d5c63;--accent-2:#a08b5a;--paper:#fbfbf9;--card:#fff;--border:rgba(18,19,26,.12);--radius:12px}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font-family:"IBM Plex Sans",system-ui,-apple-system,sans-serif}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}.page{max-width:980px;margin:0 auto;padding:40px 24px 60px}.site-header{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;justify-content:space-between;margin-bottom:30px}.nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:14px}.brand{min-width:1px}.nav a{text-decoration:none;color:var(--ink);font-weight:500;padding:6px 10px;border-radius:999px;border:1px solid var(--border);transition:background .2s ease}.nav a:hover{background:rgba(18,19,26,.04)}.site-footer{margin-top:50px;color:var(--muted);text-align:center}@media(max-width:680px){.page{padding:28px 18px 48px}.nav{width:100%;margin-left:0;gap:10px}.nav a{padding:6px 8px}}
+</style>
+  <style>/* Only loaded by personal.html. The shared navigation keeps its original styling. */
+.personal-page { --p-paper:#f8f5ee; --p-ink:#292c28; --p-muted:#50584c; --p-olive:#526044; --p-line:#d9d0c0; --p-sand:#e9e2d5; --p-clay:#99543d; background:var(--p-paper); }
+.personal-page .personal-main { color:var(--p-ink); }
+.personal-main [hidden], .personal-page [hidden] { display:none !important; }
+.personal-page .nav a[aria-current="page"] { background:var(--p-sand); border-color:#b8b09f; }
+.personal-main h1,.personal-main h2,.personal-main h3 { font-family:"Crimson Pro",Georgia,serif; font-weight:600; }
+ .personal-intro { padding:22px 0 26px; }
+.personal-intro h1 { font-size:clamp(2.15rem,5vw,3.55rem); line-height:1.05; letter-spacing:-.035em; margin:0 0 12px; font-weight:600; }
+.personal-intro p { max-width:580px; color:var(--p-muted); font-size:clamp(1rem,2vw,1.2rem); line-height:1.65; margin:0 0 27px; }
+.personal-jumps { display:flex; gap:26px; flex-wrap:wrap; }
+.personal-jumps a { color:var(--p-olive); text-transform:uppercase; font-size:.78rem; font-weight:600; letter-spacing:.12em; padding:8px 0; }
+.personal-jumps span { margin-left:4px; font-size:1rem; }
+.personal-section { border-top:1px solid var(--p-line); padding:30px 0 40px; scroll-margin-top:20px; }
+.personal-section-head { display:grid; grid-template-columns:32px 1fr; column-gap:12px; align-items:baseline; margin-bottom:23px; }
+.section-number { color:var(--p-clay); font-size:.78rem; font-variant-numeric:tabular-nums; letter-spacing:.1em; font-weight:600; }
+.personal-section h2 { font-size:clamp(2.1rem,5vw,3rem); line-height:1; margin:0 0 7px; color:var(--p-olive); letter-spacing:-.025em; }
+.personal-section-head p { grid-column:2; margin:0; color:var(--p-muted); line-height:1.65; max-width:650px; }
+/* A quiet, editorial team roster: one fixed row per sport, up to three teams side by side. */
+.sports-grid { display:grid; border-top:1px solid var(--p-line); }
+.sports-grid article { display:grid; grid-template-columns: minmax(110px,.7fr) minmax(0,3fr); gap:12px 26px; align-items:center; padding:18px 0; border-bottom:1px solid var(--p-line); min-width:0; }
+.sports-grid h3 { font:600 1rem/1.3 "IBM Plex Sans",system-ui,sans-serif; color:var(--p-olive); margin:0; letter-spacing:.02em; }
+.sport-description { grid-column:2; color:var(--p-muted); font-size:.95rem; line-height:1.5; margin:0; }
+.team-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px 20px; align-items:center; min-width:0; }
+.team { display:flex; align-items:center; gap:14px; margin:0; min-width:0; min-height:72px; font-size:1rem; font-weight:500; line-height:1.35; }
+.team figcaption { overflow-wrap:break-word; min-width:0; }
+.team img,.team-placeholder { display:grid; flex:0 0 66px; width:66px; height:66px; place-items:center; object-fit:contain; }
+.team-placeholder { border:1px solid var(--p-line); background:rgba(233,226,213,.38); font:600 .84rem/1 "IBM Plex Sans",system-ui,sans-serif; color:var(--p-olive); letter-spacing:.045em; }
+.sports-grid .fixed-photos { grid-column:2; margin-top:0; }
+.fixed-photos { display:grid; grid-template-columns:repeat(auto-fit,minmax(100px,1fr)); gap:12px; margin-top:16px; }
+.fixed-photos figure { margin:0; }.fixed-photos img { width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; display:block; }
+.fixed-photos figcaption { font-size:.82rem; color:var(--p-muted); margin-top:5px; }
+.travel-gallery { margin-top:12px; }
+.travel-frame { position:relative; aspect-ratio:16/9; background:#dfd9cb; overflow:hidden; }
+.travel-open { position:absolute; inset:0; width:100%; padding:0; border:0; background:none; cursor:zoom-in; }
+.slide-image { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; opacity:0; transition:opacity .55s ease; pointer-events:none; }
+.slide-image.active { opacity:1; }
+.expand-icon,.travel-arrow { position:absolute; background:#f8f5eef2; color:#292c28; border:1px solid #d9d0c0; display:grid; place-items:center; width:44px; height:44px; font-size:1.35rem; }
+.expand-icon { right:14px; top:14px; }
+.travel-arrow { top:50%; transform:translateY(-50%); cursor:pointer; border-radius:50%; }
+.travel-arrow.prev { left:14px; }.travel-arrow.next { right:14px; }
+.travel-meta { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; padding:15px 0 8px; }
+.travel-caption { min-height:65px; min-width:0; }
+#travel-location { font-family:"Crimson Pro",Georgia,serif; font-size:1.55rem; font-weight:600; display:block; }
+#travel-date { color:var(--p-muted); font-size:.8rem; display:block; }
+#travel-description { margin:4px 0 0; font-size:.9rem; color:var(--p-muted); }
+.travel-controls { display:flex; align-items:center; gap:10px; flex-shrink:0; color:var(--p-muted); font-size:.8rem; font-variant-numeric:tabular-nums; }
+.travel-controls button { background:none; color:var(--p-olive); border:1px solid #b9b19f; padding:8px 12px; min-height:44px; cursor:pointer; font:inherit; }
+.travel-dots { display:flex; flex-wrap:wrap; justify-content:center; gap:2px; }
+.travel-dots button { width:26px; height:30px; border:0; background:transparent; cursor:pointer; display:grid; place-items:center; }
+.travel-dots button::after { content:""; width:8px; height:8px; border:1px solid var(--p-olive); border-radius:50%; }
+.travel-dots button[aria-current="true"]::after { background:var(--p-olive); }
+.empty-travel,.beli-empty { color:var(--p-muted); font-size:.9rem; }
+.beli-link { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:20px; border-block:1px solid var(--p-line); background:var(--p-sand); padding:18px 22px; max-width:580px; text-decoration:none; }
+.beli-link:hover { text-decoration:none; background:#e0d7c6; }.beli-wordmark { font:600 2rem Georgia,serif; color:var(--p-olive); }
+.beli-link strong,.beli-link small { display:block; }.beli-link small { color:var(--p-muted); margin-top:3px; }.beli-arrow { font-size:1.5rem; color:var(--p-olive); }
+.personal-page :focus-visible { outline:3px solid var(--p-clay); outline-offset:3px; }
+.photo-dialog { border:0; background:#20231f; color:#fff; max-width:96vw; max-height:96vh; padding:0; width:min(1100px,96vw); }
+.photo-dialog::backdrop { background:#111b; }.lightbox-inner { position:relative; padding:42px 50px 16px; text-align:center; }
+.lightbox-inner img { display:block; width:100%; height:min(72vh,700px); object-fit:contain; }.lightbox-inner p { margin:12px 0 0; }
+.dialog-close,.dialog-arrow { border:0; background:#f8f5ee; color:#292c28; width:42px; height:42px; border-radius:50%; position:absolute; cursor:pointer; font-size:1.4rem; }
+.dialog-close { right:5px; top:4px; }.dialog-arrow { top:45%; }.dialog-prev { left:4px; }.dialog-next { right:4px; }
+.personal-sr { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.noscript-note { text-align:center; padding:12px; }
+@media (max-width:680px) { .personal-intro { padding:20px 0 26px; }.sports-grid article { grid-template-columns:1fr; gap:10px; padding:16px 0; }.sports-grid h3 { font-size:.88rem; }.team-list { gap:10px; }.team { flex-direction:column; align-items:flex-start; gap:7px; font-size:.89rem; min-height:0; }.team img,.team-placeholder { width:58px;height:58px;flex-basis:58px; }.sport-description,.sports-grid .fixed-photos { grid-column:1; }.travel-frame { aspect-ratio:4/3; }.travel-arrow.prev { left:7px; }.travel-arrow.next { right:7px; }.expand-icon { right:7px; top:7px; }.personal-section-head { grid-template-columns:24px 1fr; gap:8px; }.beli-link { gap:12px; padding:16px 12px; }.travel-meta { gap:8px; }.travel-controls { gap:6px; }.travel-caption { min-height:85px; }.lightbox-inner { padding:48px 32px 14px; } }
+@media (prefers-reduced-motion:no-preference) { html:has(body.personal-page) { scroll-behavior:smooth; } }
+@media (prefers-reduced-motion:reduce) { .personal-page *, .personal-page *::before, .personal-page *::after { animation:none !important; transition:none !important; } }
+
+/* Keep team names readable at narrow widths; all logos stay fixed. */
+@media (min-width:681px) and (max-width:850px) { .team { flex-direction:column; align-items:flex-start; gap:7px; } }
+@media (max-width:360px) { .team-list {grid-template-columns:repeat(2,minmax(0,1fr));} }
+
+/* Uniform logo cells, shared column alignment, no distortion. */
+.team-list { align-items:start; }
+.team { min-height:72px; align-items:center; }
+.team img,.team-placeholder { display:block; width:66px; height:66px; flex:0 0 66px; object-fit:contain; object-position:center; }
+.team-placeholder { display:grid; place-items:center; }
+@media (max-width:850px) { .team { align-items:flex-start; } .team img,.team-placeholder { width:66px; height:66px; flex-basis:66px; } }
+@media (max-width:360px) { .team-list { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; } .team { font-size:.79rem; } .team img,.team-placeholder { width:56px; height:56px; flex-basis:56px; } }
+</style>
+  <script>window.PERSONAL_DATA = {"intervalMs":6000,"sports":[{"name":"Cricket","teams":[{"name":"Royal Challengers Bangalore","short":"RCB","logo":"assets/personal/logos/royal-challengers-bangalore.webp"},{"name":"India Cricket","short":"IND","logo":"assets/personal/logos/india-cricket.webp"},{"name":"USA Cricket","short":"USA","logo":"assets/personal/logos/usa-cricket.webp"}]},{"name":"Football","teams":[{"name":"San Francisco 49ers","short":"SF","logo":"assets/personal/logos/san-francisco-49ers.webp"},{"name":"Purdue Football","short":"PUR","logo":"assets/personal/logos/purdue-football.webp"}]},{"name":"Basketball","teams":[{"name":"Purdue Basketball","short":"PUR","logo":"assets/personal/logos/purdue-basketball.webp"},{"name":"Golden State Warriors","short":"GSW","logo":"assets/personal/logos/golden-state-warriors.webp"}]}],"travel":[{"src":"assets/personal/travel/slide-01.webp","location":"Sagrada Família — Barcelona, Spain","alt":"Sagrada Família and its carved towers beneath a cloudy sky"},{"src":"assets/personal/travel/slide-02.webp","location":"Whistler — British Columbia, Canada","alt":"Pale blue lake beneath cloud-covered mountains"},{"src":"assets/personal/travel/slide-03.webp","location":"Melbourne Cricket Ground (MCG) — Melbourne, Victoria, Australia","alt":"Cricket match beneath a cloudy sky and floodlights"},{"src":"assets/personal/travel/slide-04.webp","location":"Inside the Royal Palace of Madrid — Madrid, Spain","alt":"Ornate gilded ceiling and painted fresco"},{"src":"assets/personal/travel/slide-05.webp","location":"Coldplay at Hard Rock Stadium — Miami Gardens, Florida, USA","alt":"Concert crowd with illuminated wristbands filling a stadium"},{"src":"assets/personal/travel/slide-06.webp","location":"Mahogany Mountain North Peak Trail — Cedar Hills, Utah, USA","alt":"Panoramic mountain view under a bright blue sky"},{"src":"assets/personal/travel/slide-07.webp","location":"Lake Tahoe — California, USA","alt":"Blue lake and pine trees with distant mountain peaks"},{"src":"assets/personal/travel/slide-08.webp","location":"Sunset at Pismo Beach Pier — Pismo Beach, California, USA","alt":"Sunset over the ocean beside a silhouetted pier"},{"src":"assets/personal/travel/slide-09.webp","location":"Sydney Opera House at Night — Sydney, New South Wales, Australia","alt":"Illuminated opera house reflected in the harbor at night"},{"src":"assets/personal/travel/slide-10.webp","location":"Banks Peninsula — Christchurch, Canterbury, New Zealand","alt":"Boat wake across water surrounded by green hills"},{"src":"assets/personal/travel/slide-11.webp","location":"Niagara Falls","alt":"Niagara Falls viewed from the Canadian side"},{"src":"assets/personal/travel/slide-12.webp","location":"Lake Louise — Banff National Park, Alberta, Canada","alt":"Turquoise Lake Louise with mountain peaks behind a foreground evergreen"},{"src":"assets/personal/travel/slide-13.webp","location":"Summit of the Manitou Incline — Manitou Springs, Colorado, USA","alt":"Steep stairway descending through trees toward the city"},{"src":"assets/personal/travel/slide-14.webp","location":"Overlooking Cairns — Queensland, Australia","alt":"View over tropical forest and coastal neighborhoods toward the sea"},{"src":"assets/personal/travel/slide-15.webp","location":"Haena State Park — Kauai, Hawaii, USA","alt":"Coastal cliffs and tropical foliage overlooking the Pacific"},{"src":"assets/personal/travel/slide-16.webp","location":"Optus Stadium — Perth, Western Australia, Australia","alt":"Cricket pitch and empty stadium seats beneath a blue sky"}],"beliUrl":"https://beliapp.co/app/sammithb","foodPhotos":[]};</script>
+
+</head>
+<body class="personal-page">
+  <div class="page">
+    <header class="site-header">
+      <div class="brand" aria-hidden="true"></div>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="resources.html">Materials</a>
+        <a href="blog.html">Blog</a>
+        <a href="personal.html" aria-current="page">Personal</a>
+        <a href="assets/Sammith_Belur_CV.pdf" target="_blank" rel="noreferrer">CV</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </header>
+    <main class="personal-main">
+      <header class="personal-intro">
+        <h1>The Fun Stuff</h1>
+        <p>Some of my other interests include sports, traveling, hiking, and exploring different cuisines.</p>
+        <nav class="personal-jumps" aria-label="On this page">
+          <a href="#sports">Sports <span aria-hidden="true">↘</span></a>
+          <a href="#travel">Travel <span aria-hidden="true">↘</span></a>
+          <a href="#food">Food <span aria-hidden="true">↘</span></a>
         </nav>
       </header>
-
-      <main class="in-progress-page">
-        <h1>In progress: to be built</h1>
-      </main>
-
-      <footer class="site-footer">
-        <div>© 2026 Sammith R Belur</div>
-      </footer>
+      <section class="personal-section" id="sports" aria-labelledby="sports-title">
+        <div class="personal-section-head"><span class="section-number" aria-hidden="true">01</span><h2 id="sports-title">Sports</h2><p>I enjoy cricket, football, and basketball, among other sports.</p></div>
+        <div class="sports-grid" id="sports-grid">
+          <article><h3>Cricket</h3><div class="team-list"><figure class="team"><figcaption>Royal Challengers Bangalore</figcaption></figure><figure class="team"><figcaption>India Cricket</figcaption></figure><figure class="team"><figcaption>USA Cricket</figcaption></figure></div></article>
+          <article><h3>Football</h3><div class="team-list"><figure class="team"><figcaption>San Francisco 49ers</figcaption></figure><figure class="team"><figcaption>Purdue Football</figcaption></figure></div></article>
+          <article><h3>Basketball</h3><div class="team-list"><figure class="team"><figcaption>Purdue Basketball</figcaption></figure><figure class="team"><figcaption>Golden State Warriors</figcaption></figure></div></article>
+        </div>
+      </section>
+      <section class="personal-section" id="travel" aria-labelledby="travel-title">
+        <div class="personal-section-head"><span class="section-number" aria-hidden="true">02</span><h2 id="travel-title">Travel</h2><p>Photographs from some of my favorite places</p></div>
+        <div id="travel-gallery" class="travel-gallery" role="region" aria-label="Travel photographs" aria-roledescription="carousel" hidden>
+          <div class="travel-frame" id="travel-frame">
+            <button class="travel-open" id="travel-open" type="button" aria-label="Enlarge photograph">
+              <img id="slide-a" alt="" class="slide-image active" decoding="async" />
+              <img id="slide-b" alt="" class="slide-image" decoding="async" aria-hidden="true" />
+              <span class="expand-icon" aria-hidden="true">⤢</span>
+            </button>
+            <button class="travel-arrow prev" type="button" id="travel-prev" aria-label="Previous photograph">←</button>
+            <button class="travel-arrow next" type="button" id="travel-next" aria-label="Next photograph">→</button>
+          </div>
+          <div class="travel-meta">
+            <div class="travel-caption" id="travel-caption"><span id="travel-location"></span><span id="travel-date"></span><p id="travel-description"></p></div>
+            <div class="travel-controls"><span id="travel-count" aria-label="Photograph number"></span><button type="button" id="travel-toggle" aria-label="Pause slideshow">Pause</button></div>
+          </div>
+          <div class="travel-dots" id="travel-dots" aria-label="Choose photograph"></div>
+          <p class="personal-sr" id="travel-status" aria-live="polite"></p>
+        </div>
+        <p class="empty-travel" id="empty-travel">Travel photographs to be added.</p>
+      </section>
+      <section class="personal-section food-section" id="food" aria-labelledby="food-title">
+        <div class="personal-section-head"><span class="section-number" aria-hidden="true">03</span><h2 id="food-title">Food</h2><p>I also enjoy exploring different cuisines and discovering new restaurants. I keep track of my restaurant experiences and recommendations on Beli.</p></div>
+        <a id="beli-link" class="beli-link" target="_blank" rel="noopener noreferrer" hidden><span class="beli-wordmark">Beli</span><span><strong>Find me on Beli</strong><small>Restaurant rankings and recommendations</small></span><span class="beli-arrow" aria-hidden="true">↗</span></a>
+        <p id="beli-empty" class="beli-empty">Beli profile link to be added.</p>
+        <div id="food-photos" class="fixed-photos" hidden></div>
+      </section>
+    </main>
+    <footer class="site-footer"><div>© 2026 Sammith R Belur</div></footer>
+  </div>
+  <dialog id="photo-dialog" class="photo-dialog" aria-label="Enlarged travel photograph">
+    <div class="lightbox-inner">
+      <button type="button" id="dialog-close" class="dialog-close" aria-label="Close photograph">×</button>
+      <button type="button" id="dialog-prev" class="dialog-arrow dialog-prev" aria-label="Previous photograph">←</button>
+      <img id="dialog-image" alt="" />
+      <button type="button" id="dialog-next" class="dialog-arrow dialog-next" aria-label="Next photograph">→</button>
+      <p id="dialog-caption"></p>
     </div>
-  </body>
+  </dialog>
+  <noscript><p class="noscript-note">Enable JavaScript to browse the travel slideshow and personal photographs.</p></noscript>
+<script>(() => {
+  'use strict';
+  const data = window.PERSONAL_DATA || {};
+  const $ = id => document.getElementById(id);
+  const make = (tag, className, text) => { const e = document.createElement(tag); if (className) e.className = className; if (text) e.textContent = text; return e; };
+  const photos = entries => (Array.isArray(entries) ? entries : []).filter(x => x && x.src);
+  function fixedPhotos(host, items) {
+    for (const item of photos(items)) {
+      const f = make('figure'); const img = make('img'); img.src = item.src; img.alt = item.alt || ''; img.loading = 'lazy'; img.decoding = 'async'; f.append(img);
+      if (item.caption) f.append(make('figcaption','',item.caption)); host.append(f);
+    }
+    host.hidden = !host.children.length;
+  }
+  if (Array.isArray(data.sports) && data.sports.length) {
+    const grid = $('sports-grid'); grid.replaceChildren();
+    for (const sport of data.sports) {
+      const article = make('article'); article.append(make('h3','',sport.name));
+      if (sport.description) article.append(make('p','sport-description',sport.description));
+      const teams = make('div','team-list');
+      for (const team of sport.teams || []) {
+        const f = make('figure','team');
+        if (team.logo) { const img = make('img'); img.src = team.logo; img.alt = team.alt || ''; img.loading = 'lazy'; if (team.short) img.addEventListener('error',()=>{const mark=make('div','team-placeholder',team.short);mark.setAttribute('aria-hidden','true');img.replaceWith(mark);},{once:true}); f.append(img); }
+        else if (team.short) { const mark = make('div','team-placeholder',team.short); mark.setAttribute('aria-hidden','true'); f.append(mark); }
+        f.append(make('figcaption','',team.name)); teams.append(f);
+      }
+      article.append(teams); const host = make('div','fixed-photos'); fixedPhotos(host,sport.photos); article.append(host); grid.append(article);
+    }
+  }
+  fixedPhotos($('food-photos'),data.foodPhotos);
+  try { const url = new URL(data.beliUrl); if (url.protocol === 'https:') { $('beli-link').href = url.href; $('beli-link').hidden = false; $('beli-empty').hidden = true; } } catch { /* no configured profile */ }
+  const items = photos(data.travel), n = items.length;
+  if (!n) return;
+  const gallery = $('travel-gallery'), dialog = $('photo-dialog'), frame = $('travel-frame'), reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  gallery.hidden = false; $('empty-travel').hidden = true;
+  let index = 0, requested = 0, current = $('slide-a'), spare = $('slide-b'), timer = null, generation = 0, playing = n > 1 && !reduce.matches, hovering = false, focused = false, visible = true, touch = null, suppressClick = false;
+  const interval = Math.max(1000, Number(data.intervalMs) || 6000);
+  const wrap = i => (i % n + n) % n;
+  const caption = p => [p.location,p.date,p.caption].filter(Boolean).join(' — ');
+  const dots = items.map((p,i) => { const b = make('button'); b.type = 'button'; b.setAttribute('aria-label',`Photograph ${i+1}${p.location ? ': '+p.location : ''}`); b.addEventListener('click',()=> manual(i)); $('travel-dots').append(b); return b; });
+  const preload = i => { const img = new Image(); img.src = items[wrap(i)].src; };
+  function update() {
+    const p = items[index]; $('travel-location').textContent = p.location || ''; $('travel-date').textContent = p.date || ''; $('travel-description').textContent = p.caption || ''; $('travel-count').textContent = `${index+1} / ${n}`;
+    $('travel-open').setAttribute('aria-label',`Enlarge photograph ${index+1}${p.location ? ': '+p.location : ''}`);
+    dots.forEach((d,i)=>d.setAttribute('aria-current',String(i===index)));
+    if (dialog.open) { $('dialog-image').src = p.fullSrc || p.src; $('dialog-image').alt = p.alt || ''; $('dialog-caption').textContent = caption(p); }
+  }
+  function schedule() { clearTimeout(timer); timer = null; if (playing && !hovering && !focused && visible && !document.hidden && !dialog.open && n>1) timer=setTimeout(()=>show(index+1),interval); }
+  function toggleLabel() { $('travel-toggle').textContent = playing ? 'Pause' : 'Play'; $('travel-toggle').setAttribute('aria-label',playing?'Pause slideshow':'Play slideshow'); }
+  async function show(i, announce=false) {
+    const target=wrap(i), ticket=++generation, p=items[target]; requested=target; clearTimeout(timer);
+    if (target===index) { schedule(); return; }
+    const img=new Image(); img.src=p.src;
+    try { await img.decode(); } catch { if(ticket===generation) { requested=index; $('travel-status').textContent='Photograph could not be loaded.'; schedule(); } return; }
+    if(ticket!==generation) return;
+    spare.src=p.src; spare.alt=p.alt||''; spare.removeAttribute('aria-hidden'); current.setAttribute('aria-hidden','true'); current.classList.remove('active'); spare.classList.add('active'); [current,spare]=[spare,current]; index=target; update();
+    if(announce) $('travel-status').textContent=`Photograph ${index+1} of ${n}. ${caption(p)}`;
+    preload(index+1); schedule();
+  }
+  function manual(i) { playing=false; toggleLabel(); show(i,true); }
+  current.src=items[0].src; current.alt=items[0].alt||''; update(); toggleLabel(); if(n>1) preload(1);
+  for (const id of ['travel-prev','travel-next','travel-toggle','travel-dots','dialog-prev','dialog-next']) $(id).hidden=n<2;
+  $('travel-prev').addEventListener('click',()=>manual(requested-1)); $('travel-next').addEventListener('click',()=>manual(requested+1));
+  $('travel-toggle').addEventListener('click',()=>{ playing=!playing; toggleLabel(); schedule(); });
+  gallery.addEventListener('mouseenter',()=>{hovering=true;schedule();}); gallery.addEventListener('mouseleave',()=>{hovering=false;schedule();});
+  gallery.addEventListener('focusin',()=>{focused=true;schedule();}); gallery.addEventListener('focusout',e=>{if(!gallery.contains(e.relatedTarget)){focused=false;schedule();}});
+  gallery.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();manual(requested+(e.key==='ArrowLeft'?-1:1));}});
+  frame.addEventListener('touchstart',e=>{touch={x:e.changedTouches[0].clientX,y:e.changedTouches[0].clientY};},{passive:true});
+  frame.addEventListener('touchend',e=>{if(!touch)return;const dx=e.changedTouches[0].clientX-touch.x,dy=e.changedTouches[0].clientY-touch.y;touch=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){suppressClick=true;manual(requested+(dx<0?1:-1));setTimeout(()=>suppressClick=false,400);}},{passive:true});
+  frame.addEventListener('touchcancel',()=>{touch=null;});
+  $('travel-open').addEventListener('click',()=>{if(suppressClick)return;dialog.showModal();update();schedule();$('dialog-close').focus();});
+  $('dialog-close').addEventListener('click',()=>dialog.close()); $('dialog-prev').addEventListener('click',()=>manual(requested-1)); $('dialog-next').addEventListener('click',()=>manual(requested+1));
+  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();}); dialog.addEventListener('close',()=>{$('travel-open').focus();schedule();});
+  dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();manual(requested+(e.key==='ArrowLeft'?-1:1));}});
+  document.addEventListener('visibilitychange',schedule); reduce.addEventListener('change',()=>{if(reduce.matches){playing=false;toggleLabel();}schedule();});
+  if('IntersectionObserver' in window) new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule();},{threshold:.1}).observe(gallery);
+  schedule();
+})();
+</script>
+</body>
 </html>
